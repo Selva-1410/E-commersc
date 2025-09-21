@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: #343a40;
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 20px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #ffc107;
+        }
+        
+        .section {
+            margin: 40px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #343a40;
+        }
+        
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #343a40;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #23272b;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+        }
+        
+        .btn-primary:hover {
+            background: #0069d9;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .product-price {
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+        
+        .product-category {
+            display: inline-block;
+            background: #e9ecef;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .alert {
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .tab-container {
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            background: #e9ecef;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .tab.active {
+            background: #007bff;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        footer {
+            background: #343a40;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">E-Commerce Store</div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link" data-target="home">Home</a></li>
+                <li><a href="#" class="nav-link" data-target="products">Products</a></li>
+                <li><a href="#" class="nav-link" data-target="login">Login</a></li>
+                <li><a href="#" class="nav-link" data-target="register">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Home Section -->
+        <section id="home" class="section tab-content active">
+            <h2 class="section-title">Welcome to Our E-Commerce Store</h2>
+            <p style="text-align: center; margin-bottom: 30px;">
+                Discover amazing products at great prices. Shop with confidence!
+            </p>
+            <div class="products-grid" id="featured-products">
+                <!-- Featured products will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="section tab-content">
+            <h2 class="section-title">All Products</h2>
+            <div class="filter-container" style="margin-bottom: 20px;">
+                <select id="category-filter" class="form-group">
+                    <option value="">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Books">Books</option>
+                    <option value="Home & Kitchen">Home & Kitchen</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Beauty">Beauty</option>
+                    <option value="Toys">Toys</option>
+                </select>
+                <input type="text" id="search-input" placeholder="Search products..." class="form-group">
+                <button id="search-btn" class="btn">Search</button>
+            </div>
+            <div class="products-grid" id="all-products">
+                <!-- All products will be loaded here -->
+            </div>
+            <div id="pagination" style="text-align: center; margin-top: 20px;"></div>
+        </section>
+
+        <!-- Login Section -->
+        <section id="login" class="section tab-content">
+            <h2 class="section-title">Login to Your Account</h2>
+            <div class="form-container">
+                <div id="login-alert"></div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Register Section -->
+        <section id="register" class="section tab-content">
+            <h2 class="section-title">Create an Account</h2>
+            <div class="form-container">
+                <div id="register-alert"></div>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email Address</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-phone">Phone Number</label>
+                        <input type="tel" id="register-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-street">Street Address</label>
+                        <input type="text" id="register-street" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-city">City</label>
+                        <input type="text" id="register-city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-state">State</label>
+                        <input type="text" id="register-state" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-zip">Zip Code</label>
+                        <input type="text" id="register-zip" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm-password">Confirm Password</label>
+                        <input type="password" id="register-confirm-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 E-Commerce Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // DOM elements
+        const navLinks = document.querySelectorAll('.nav-link');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const loginAlert = document.getElementById('login-alert');
+        const registerAlert = document.getElementById('register-alert');
+        const featuredProductsContainer = document.getElementById('featured-products');
+        const allProductsContainer = document.getElementById('all-products');
+        const categoryFilter = document.getElementById('category-filter');
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+        const paginationContainer = document.getElementById('pagination');
+        
+        // Current state
+        let currentPage = 1;
+        const productsPerPage = 8;
+        let totalProducts = 0;
+        let currentCategory = '';
+        let currentSearch = '';
+        
+        // Navigation
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = link.getAttribute('data-target');
+                
+                // Hide all tab contents
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Show the target tab content
+                document.getElementById(target).classList.add('active');
+                
+                // Load products if needed
+                if (target === 'products') {
+                    loadProducts();
+                } else if (target === 'home') {
+                    loadFeaturedProducts();
+                }
+            });
+        });
+        
+        // Load featured products
+        async function loadFeaturedProducts() {
+            try {
+                const response = await fetch('http://localhost:5500/api/products?limit=4');
+                const data = await response.json();
+                
+                if (data.products && data.products.length > 0) {
+                    displayProducts(data.products, featuredProductsContainer);
+                } else {
+                    featuredProductsContainer.innerHTML = '<p>No products found.</p>';
+                }
+            } catch (error) {
+                console.error('Error loading featured products:', error);
+                featuredProductsContainer.innerHTML = '<p>Error loading products. Please try again later.</p>';
+            }
+        }
+        
+        // Load all products with pagination
+        async function loadProducts() {
+            try {
+                let url = `http://localhost:5500/api/products?page=${currentPage}&limit=${productsPerPage}`;
+                
+                if (currentCategory) {
+                    url += `&category=${currentCategory}`;
+                }
+                
+                if (currentSearch) {
+                    url += `&search=${encodeURIComponent(currentSearch)}`;
+                }
+                
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                totalProducts = data.total;
+                
+                if (data.products && data.products.length > 0) {
+                    displayProducts(data.products, allProductsContainer);
+                    displayPagination(data.totalPages);
+                } else {
+                    allProductsContainer.innerHTML = '<p>No products found.</p>';
+                    paginationContainer.innerHTML = '';
+                }
+            } catch (error) {
+                console.error('Error loading products:', error);
+                allProductsContainer.innerHTML = '<p>Error loading products. Please try again later.</p>';
+                paginationContainer.innerHTML = '';
+            }
+        }
+        
+        // Display products in the given container
+        function displayProducts(products, container) {
+            container.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                productCard.innerHTML = `
+                    <img src="${product.imageUrl}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-price">$${product.price.toFixed(2)}</div>
+                        <span class="product-category">${product.category}</span>
+                        <p>${product.description.substring(0, 60)}...</p>
+                        <div>In stock: ${product.inStock}</div>
+                    </div>
+                `;
+                
+                container.appendChild(productCard);
+            });
+        }
+        
+        // Display pagination controls
+        function displayPagination(totalPages) {
+            paginationContainer.innerHTML = '';
+            
+            if (totalPages <= 1) return;
+            
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = `btn ${i === currentPage ? 'btn-primary' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.addEventListener('click', () => {
+                    currentPage = i;
+                    loadProducts();
+                });
+                
+                paginationContainer.appendChild(pageBtn);
+            }
+        }
+        
+        // Login form submission
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            try {
+                const response = await fetch('http://localhost:5500/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showAlert(loginAlert, 'Login successful!', 'success');
+                    // You might want to store the user token or ID for future requests
+                    setTimeout(() => {
+                        document.getElementById('home').classList.add('active');
+                        document.getElementById('login').classList.remove('active');
+                        loginForm.reset();
+                    }, 1500);
+                } else {
+                    showAlert(loginAlert, data.error, 'error');
+                }
+            } catch (error) {
+                showAlert(loginAlert, 'An error occurred. Please try again.', 'error');
+            }
+        });
+        
+        // Register form submission
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const phoneNumber = document.getElementById('register-phone').value;
+            const street = document.getElementById('register-street').value;
+            const city = document.getElementById('register-city').value;
+            const state = document.getElementById('register-state').value;
+            const zipCode = document.getElementById('register-zip').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            
+            if (password !== confirmPassword) {
+                showAlert(registerAlert, 'Passwords do not match', 'error');
+                return;
+            }
+            
+            const address = {
+                street,
+                city,
+                state,
+                zipCode
+            };
+            
+            try {
+                const response = await fetch('http://localhost:5500/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ name, email, phoneNumber, address, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showAlert(registerAlert, 'Registration successful! You can now login.', 'success');
+                    registerForm.reset();
+                    
+                    setTimeout(() => {
+                        document.getElementById('login').classList.add('active');
+                        document.getElementById('register').classList.remove('active');
+                    }, 1500);
+                } else {
+                    showAlert(registerAlert, data.error, 'error');
+                }
+            } catch (error) {
+                showAlert(registerAlert, 'An error occurred. Please try again.', 'error');
+            }
+        });
+        
+        // Show alert message
+        function showAlert(container, message, type) {
+            container.innerHTML = `
+                <div class="alert alert-${type}">
+                    ${message}
+                </div>
+            `;
+            
+            // Clear alert after 5 seconds
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+        
+        // Filter products by category
+        categoryFilter.addEventListener('change', () => {
+            currentCategory = categoryFilter.value;
+            currentPage = 1;
+            loadProducts();
+        });
+        
+        // Search products
+        searchBtn.addEventListener('click', () => {
+            currentSearch = searchInput.value;
+            currentPage = 1;
+            loadProducts();
+        });
+        
+        // Search on Enter key
+        searchInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                currentSearch = searchInput.value;
+                currentPage = 1;
+                loadProducts();
+            }
+        });
+        
+        // Initialize the page
+        loadFeaturedProducts();
+    </script>
+</body>
+</html>
